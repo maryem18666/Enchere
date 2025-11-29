@@ -6,6 +6,8 @@ import ProductDetails from "./pages/DetailsEnchere";
 import AddBid from "./pages/AddBid";
 import Products from "./pages/MyProducts";
 import Categories from "./pages/Categories";
+import Informatique from "./pages/categories/Informatique";
+import Accessoires from "./pages/categories/Accessoires";
 
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminProducts from "./pages/AdminProducts";
@@ -21,12 +23,16 @@ function App() {
         <Route path="/add-bid" element={<AddBid />} />
         <Route path="/products" element={<Products />} />
         <Route path="/categories" element={<Categories />} />
-        
+        <Route path="/categories/accessoires" element={<Accessoires />} />
+        <Route path="/categories/informatique" element={<Informatique />} />
+
         <Route path="/admindashboard" element={<AdminDashboard />} />
         <Route path="/admindashboard/products" element={<AdminProducts />} />
         <Route path="/admindashboard/users" element={<AdminUsers />} />
-        <Route path="/admindashboard/transactions" element={<AdminTransactions />} />
-        
+        <Route
+          path="/admindashboard/transactions"
+          element={<AdminTransactions />}
+        />
       </Routes>
     </Router>
   );

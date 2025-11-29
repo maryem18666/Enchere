@@ -9,7 +9,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
-    if (!user || user.role !== "admin") window.location.href = "/login";
+    
 
     setUsers(JSON.parse(localStorage.getItem("users")) || []);
     setProducts(JSON.parse(localStorage.getItem("products")) || []);

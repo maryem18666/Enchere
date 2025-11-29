@@ -63,13 +63,18 @@ const Auth = () => {
         if (isLogin) {
           localStorage.setItem("token", data.token);
           localStorage.setItem("user", JSON.stringify(data));
-  
-          // 🔔 Affichage console pour debug
+      
           console.log("Utilisateur connecté !");
           console.log("Infos utilisateur :", data);
-  
-          navigate("/");
-        } else {
+      
+          // 🔹 Vérifie le rôle pour redirection
+          if (data.role === "ADMIN") {
+              navigate("/admindashboard"); // ← route admin
+          } else {
+              navigate("/"); // ← route user classique
+          }
+      }
+       else {
           alert("Inscription réussie ! Vous pouvez maintenant vous connecter.");
           console.log("Nouvel utilisateur créé :", data);
           setIsLogin(true);
